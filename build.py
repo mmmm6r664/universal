@@ -4,7 +4,7 @@ Static site generator for Universal Relocations (migrated off WordPress/Elemento
 Run:  python3 build.py
 Output: writes .html files into this directory, ready for `vercel deploy`.
 """
-import os, pathlib
+import os, pathlib, hashlib as _hashlib
 
 ROOT = pathlib.Path(__file__).parent
 IMG = "https://www.universalrelocations.com/wp-content/uploads"  # existing hosted assets
@@ -740,11 +740,18 @@ HERO_UAE     = PH_UAE_HUB
 HERO_INDIA   = PH_INDIA_HUB
 HERO_TRUCK   = HERO_LOGISTICS
 
+# Varied pool of REAL photos so pages don't all share the cargo-ship hero.
+_HERO_POOL = [HERO_SHIP, HERO_LOGISTICS, PH_SHIP2, PH_INSURANCE, PH_CONT1, PH_CONT2, PH_CONT3, PH_CONT4]
+
 def page_hero(title, crumbs, hero_img=HERO_SHIP, subtitle="", ctas=""):
     # Shiprocket-style split hero: bold headline + CTA on the left, photo with
     # floating badges on the right, on a soft on-brand gradient.
     trail = ' / '.join(f'<a href="{h}">{l}</a>' if h else f'<span>{l}</span>' for l, h in crumbs)
     img = hero_img or HERO_BRAND
+    # Pages that fall back to the default cargo-ship get a rotated real photo for variety.
+    if img == HERO_SHIP:
+        _h = int(_hashlib.md5(title.encode("utf-8")).hexdigest(), 16)
+        img = _HERO_POOL[_h % len(_HERO_POOL)]
     sub = f'<p class="ph-sub">{subtitle}</p>' if subtitle else ''
     if not ctas:
         ctas = ('<a class="btn btn-primary" href="/contact-us/">Get a Quote</a>'

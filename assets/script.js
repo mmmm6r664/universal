@@ -178,26 +178,4 @@
   });
 })();
 
-// Scroll-reveal animations — fail-safe: content is NEVER left permanently hidden.
-(function () {
-  if (!('IntersectionObserver' in window)) return;   // no anim → content stays visible
-  var sel = '.isec, .section:not(.hello-hero), .os-band, .why-ship, .media-row';
-  var els = [].slice.call(document.querySelectorAll(sel));
-  if (!els.length) return;
-  document.documentElement.classList.add('js-anim');
-  els.forEach(function (el) { el.classList.add('reveal'); });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
-  els.forEach(function (el) { io.observe(el); });
-  // Reveal anything already on-screen right away, and guarantee everything shows after 2.5s.
-  requestAnimationFrame(function () {
-    els.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.top < (window.innerHeight || 800)) el.classList.add('in');
-    });
-  });
-  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2500);
-})();
+// (Scroll-reveal removed — it risked leaving sections hidden. Hover polish kept in CSS.)

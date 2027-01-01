@@ -1367,10 +1367,7 @@ a { transition: color .18s ease; }
 }
 
 /* ---- Motion: scroll reveal + card hover polish (Shiprocket-style) ---- */
-.js-anim .reveal{opacity:0;transform:translateY(26px);
-  transition:opacity .7s cubic-bezier(.22,.7,.2,1),transform .7s cubic-bezier(.22,.7,.2,1)}
-.js-anim .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js-anim .reveal{opacity:1!important;transform:none!important;transition:none!important}}
+/* scroll-reveal removed — content must never be hidden */
 .fcard,.cs-card,.fx-card,.info-card,.hub-card,.rating-card,.office-card,.sc,.ck{
   transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 .fcard:hover,.cs-card:hover,.fx-card:hover,.info-card:hover,.hub-card:hover,.rating-card:hover,.office-card:hover{
@@ -1408,9 +1405,9 @@ a { transition: color .18s ease; }
 .ph-trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange,#f7941d)}
 /* right: photo + floating badges */
 .ph-right{position:relative;min-height:340px}
-.ph-photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;
+.ph-photo{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/4;
   box-shadow:0 26px 60px rgba(8,18,63,.18);background:#dde5f5}
-.ph-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 .ph-badge{position:absolute;width:64px;height:64px;border-radius:50%;background:#fff;
   display:grid;place-items:center;box-shadow:0 12px 30px rgba(8,18,63,.16);color:var(--blue,#00056e)}
 .ph-badge svg{width:30px;height:30px}
