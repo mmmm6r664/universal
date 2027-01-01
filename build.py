@@ -306,9 +306,6 @@ QUOTE_BAND = """
 # Page wrapper
 # ---------------------------------------------------------------------------
 def page(title, body, desc="", canonical="", extra_head=""):
-    # Show the quote band on every page except the calculator (already has the full form)
-    # and the homepage (which has its own hero form).
-    quote = "" if ('id="calc-root"' in body or 'hello-hero' in body) else QUOTE_BAND
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -328,7 +325,6 @@ def page(title, body, desc="", canonical="", extra_head=""):
 <body>
 {TOPBAR}
 {HEADER}
-{quote}
 {body}
 {TRUST_BAND}
 {FOOTER}
@@ -738,10 +734,14 @@ def page_hero(title, crumbs, hero_img=HERO_SHIP, subtitle="", ctas=""):
       <div class="crumbs">{trail}</div><h1>{title}</h1>{sub}{cta}</div></section>"""
 
 def interior(title, crumbs, inner, desc="", hero_img=HERO_SHIP, extra_head="", subtitle="", ctas="", raw=False):
+    # Quote form sits directly AFTER the hero (as on universalrelocations.com), not above it.
+    # Skip it only on the calculator page, which already has the full form.
+    qb = "" if 'id="calc-root"' in inner else QUOTE_BAND
+    hero = page_hero(title, crumbs, hero_img, subtitle, ctas)
     if raw:
-        body = page_hero(title, crumbs, hero_img, subtitle, ctas) + inner
+        body = hero + qb + inner
     else:
-        body = page_hero(title, crumbs, hero_img, subtitle, ctas) + f'<section class="section"><div class="container">{inner}</div></section>'
+        body = hero + qb + f'<section class="section"><div class="container">{inner}</div></section>'
     return page(f"{title} | Universal Relocations", body, desc, extra_head=extra_head)
 
 ASSISTANT_BODY = """

@@ -1305,9 +1305,8 @@ a { transition: color .18s ease; }
 
 /* Site-wide "Get your free quote" band (from/to -> calculator) */
 .quote-band{padding:22px 0 26px;background:#fff}
-.qb-card{position:relative;max-width:1180px;margin:0 auto;padding:30px 34px;border-radius:26px;
-  background:linear-gradient(180deg,#f3f7ff 0%,#e9f0ff 100%);border:1px solid #dbe6ff;overflow:hidden}
-.qb-card::before{content:"";position:absolute;inset:0;background:url("/assets/svg/illus-global.svg") center/60% no-repeat;opacity:.05;pointer-events:none}
+.qb-card{position:relative;max-width:1180px;margin:0 auto;padding:26px 30px;border-radius:18px;
+  background:#f5f8ff;border:1px solid #e1e9f8;box-shadow:0 6px 22px rgba(0,5,110,.06);overflow:hidden}
 .qb-title{position:relative;text-align:center;color:var(--blue,#00056e);font-size:1.7rem;margin:0 0 20px;font-weight:800}
 .qb-row{position:relative;display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:end}
 .qb-field label{display:block;color:var(--orange,#f7941d);font-weight:700;font-size:.98rem;margin-bottom:8px}
