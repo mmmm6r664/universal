@@ -384,7 +384,7 @@ def _seo_head(url, html_str):
     m_d = _re.search(r'<meta name="description" content="(.*?)">', html_str, _re.S)
     title = (m_t.group(1).strip() if m_t else "Universal Relocations")
     desc = (m_d.group(1).strip() if m_d else "")
-    ogimg = f"{BASE_URL}/assets/hero-bg.jpg"
+    ogimg = HERO_SHIP   # real brand photo for social/share cards (not the AI composite)
     og = (
         f'<link rel="canonical" href="{url}">'
         f'<meta property="og:type" content="website">'
@@ -452,6 +452,7 @@ def icon(name):
         "truck": '<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7M5.5 19a2 2 0 100-4 2 2 0 000 4zM18.5 19a2 2 0 100-4 2 2 0 000 4z"/>',
         "shield": '<path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/>',
         "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        "award": '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/>',
     }
     return (f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{paths[name]}</svg>')
@@ -740,16 +741,28 @@ HERO_INDIA   = PH_INDIA_HUB
 HERO_TRUCK   = HERO_LOGISTICS
 
 def page_hero(title, crumbs, hero_img=HERO_SHIP, subtitle="", ctas=""):
-    # Relevant photo overlaid behind a strong navy gradient (keeps text crisp) + route-arc motif.
+    # Shiprocket-style split hero: bold headline + CTA on the left, photo with
+    # floating badges on the right, on a soft on-brand gradient.
     trail = ' / '.join(f'<a href="{h}">{l}</a>' if h else f'<span>{l}</span>' for l, h in crumbs)
     img = hero_img or HERO_BRAND
-    style = (f' style="background-image:linear-gradient(118deg,rgba(0,16,63,.90),rgba(0,5,110,.80) 55%,rgba(10,31,140,.78)),'
-             f"url('{img}');background-size:cover;background-position:center;\"")
-    cls = "page-hero has-photo"
     sub = f'<p class="ph-sub">{subtitle}</p>' if subtitle else ''
-    cta = f'<div class="ph-cta">{ctas}</div>' if ctas else ''
-    return f"""<section class="{cls}"{style}><div class="container">
-      <div class="crumbs">{trail}</div><h1>{title}</h1>{sub}{cta}</div></section>"""
+    if not ctas:
+        ctas = ('<a class="btn btn-primary" href="/contact-us/">Get a Quote</a>'
+                '<a class="btn btn-hero-ghost" href="/moving-calculator/">Moving Calculator</a>')
+    badge = lambda cls, ic: f'<span class="ph-badge {cls}">{icon(ic)}</span>'
+    return f"""<section class="page-hero-v2"><div class="ph-bg"></div><div class="container ph-split">
+      <div class="ph-left">
+        <div class="crumbs">{trail}</div>
+        <h1>{title}</h1>{sub}
+        <div class="ph-cta">{ctas}</div>
+        <div class="ph-trust"><span>★ 4.5 on Trustpilot</span><span>FMC-licensed NVOCC</span><span>FIDI / FAIM accredited</span></div>
+      </div>
+      <div class="ph-right">
+        <div class="ph-photo"><img src="{img}" alt="{title}" loading="eager"></div>
+        {badge('ph-b1','globe')}{badge('ph-b2','shield')}{badge('ph-b3','truck')}
+        <span class="ph-pill">{icon('award')}<b>28+ years</b> moving the world</span>
+      </div>
+    </div></section>"""
 
 def interior(title, crumbs, inner, desc="", hero_img=HERO_SHIP, extra_head="", subtitle="", ctas="", raw=False):
     # Quote form sits directly AFTER the hero (as on universalrelocations.com), not above it.
