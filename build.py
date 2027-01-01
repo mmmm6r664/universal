@@ -14,6 +14,25 @@ LOGO = f"{IMG}/2023/12/Universal-Logo-BLUE.png"   # real brand logo (navy) for w
 GMAPS_KEY = ""
 GMAPS_SCRIPT = (f'<script src="https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}'
                 f'&libraries=places&callback=initURPlaces&loading=async" async></script>') if GMAPS_KEY else ""
+
+# ---- Tracking tags (fill these in to switch on; a GTM container can hold GA4, Google Ads & Pixel) ----
+GTM_ID = ""      # e.g. "GTM-XXXXXXX"  — preferred: manage GA4 / Google Ads / Meta Pixel inside GTM
+GA4_ID = ""      # e.g. "G-XXXXXXXXXX" — optional direct GA4 (leave empty if using GTM)
+GTM_HEAD = (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});"
+            f"var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+            f"j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})"
+            f"(window,document,'script','dataLayer','{GTM_ID}');</script>") if GTM_ID else ""
+GTM_BODY = (f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" '
+            f'height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>') if GTM_ID else ""
+GA4_SCRIPT = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>'
+              f'<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}'
+              f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>") if GA4_ID else ""
+
+# ---- Zendesk live chat Web Widget (fill with the client's Zendesk key to switch on) ----
+# Find it in Zendesk: Admin Center > Channels > Messaging/Web Widget. If the live site loads
+# Zendesk via GTM instead, adding GTM_ID above will bring the widget with it (leave this empty).
+ZENDESK_KEY = ""
+ZENDESK_SNIPPET = (f'<script id="ze-snippet" src="https://static.zdassets.com/ekr/snippet.js?key={ZENDESK_KEY}" async></script>') if ZENDESK_KEY else ""
 LOGO_WHITE = "/assets/logo-white.png"             # white reversed wordmark for navy footer
 
 WA = "https://api.whatsapp.com/send/?phone=12017874088&text&type=phone_number&app_absent=0"
@@ -327,8 +346,10 @@ def page(title, body, desc="", canonical="", extra_head=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css?v={ASSET_VER}">
+  {GTM_HEAD}{GA4_SCRIPT}
 </head>
 <body>
+{GTM_BODY}
 {TOPBAR}
 {HEADER}
 {body}
@@ -346,6 +367,7 @@ def page(title, body, desc="", canonical="", extra_head=""):
 <script src="/assets/calculator.js?v={ASSET_VER}" defer></script>
 <script src="/assets/places.js?v={ASSET_VER}"></script>
 {GMAPS_SCRIPT}
+{ZENDESK_SNIPPET}
 </body>
 </html>
 """

@@ -238,6 +238,11 @@
       weightLbs: document.getElementById('ct-wt').textContent,
       items: items
     };
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'generate_lead', lead_source: 'moving-calculator',
+        from_country: payload.fromCountry, to_country: payload.toCountry, move_size: payload.moveSize });
+    } catch (e) {}
     btn.disabled = true; var orig = btn.textContent; btn.textContent = 'Sending…';
     fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload) })

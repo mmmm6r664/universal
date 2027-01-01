@@ -291,6 +291,13 @@
     }
     function postLead(update) {
       var body = sfPayload(); body.update = !!update;
+      if (!update) {  // fire the conversion once, on the first (real) lead push
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "generate_lead", lead_source: "move-assistant",
+            from_country: body.fromCountry, to_country: body.toCountry, move_size: body.moveSize });
+        } catch (e) {}
+      }
       return fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
     }

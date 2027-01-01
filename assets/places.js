@@ -33,10 +33,13 @@
     }
   }
 
+  window.__urPlacesActive = false;
+
   // Google Maps JS API callback (named in the script URL).
   window.initURPlaces = function () {
     var pl = window.google && window.google.maps && window.google.maps.places;
     if (!pl || !pl.Autocomplete) return;
+    window.__urPlacesActive = true;
     document.querySelectorAll("input[data-places]").forEach(function (inp) {
       if (inp.__urPlaces) return; inp.__urPlaces = 1;
       var ac;
@@ -70,6 +73,26 @@
   // Text fallback so the country is still captured without Google.
   document.addEventListener("input", function (e) {
     var el = e.target;
-    if (el && el.hasAttribute && el.hasAttribute("data-places")) setCountry(el, fromText(el.value), "typed");
+    if (el && el.hasAttribute && el.hasAttribute("data-places")) {
+      setCountry(el, fromText(el.value), "typed");
+      el.setCustomValidity && el.setCustomValidity("");  // clear any prior "pick from list" error
+    }
+  }, true);
+
+  // Require a Google-picked location — but ONLY when Google autocomplete is active
+  // (safety net: if Google isn't loaded, typed text is accepted, as on the WP site).
+  document.addEventListener("submit", function (e) {
+    var form = e.target;
+    if (!window.__urPlacesActive || !form.querySelectorAll) return;
+    var bad = null;
+    form.querySelectorAll("input[data-places]").forEach(function (inp) {
+      if (inp.value.trim() && inp.getAttribute("data-how") !== "google") {
+        inp.setCustomValidity("Please select your location from the list.");
+        if (!bad) bad = inp;
+      } else {
+        inp.setCustomValidity("");
+      }
+    });
+    if (bad) { e.preventDefault(); if (form.reportValidity) form.reportValidity(); }
   }, true);
 })();

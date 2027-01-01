@@ -53,6 +53,18 @@ export default async function handler(req, res) {
     page: lead.page || ""
   };
 
+  // Route by ORIGIN country, mirroring the WordPress "ur-lead-email-routing" snippet:
+  // India origin -> indiasales@, UAE -> uaesales@, USA -> usasales@, else contact@.
+  function routeMailbox(country) {
+    var c = (country || "").toLowerCase();
+    if (/\bindia\b/.test(c)) return "indiasales@universalrelocations.com";
+    if (/\b(uae|united arab emirates)\b/.test(c)) return "uaesales@universalrelocations.com";
+    if (/\b(usa|united states)\b/.test(c)) return "usasales@universalrelocations.com";
+    return "contact@universalrelocations.com";
+  }
+  payload.routedTo = routeMailbox(payload.fromCountry);
+  payload.ccTo = "marketing@universalrelocations.com";
+
   // Always log — visible in Vercel → Deployments → Functions logs
   console.log("NEW LEAD:", JSON.stringify(payload));
 
