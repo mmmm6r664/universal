@@ -30,18 +30,27 @@ export default async function handler(req, res) {
   }
 
   const payload = {
-    source: "universal-relocations-move-assistant",
+    source: lead.source || "universal-relocations-move-assistant",
+    leadSource: lead.leadSource || "Web",
+    update: !!lead.update,
     receivedAt: new Date().toISOString(),
-    name: lead.name || "",
+    firstName: lead.firstName || (lead.name || "").split(" ")[0] || "",
+    lastName: lead.lastName || (lead.name || "").split(" ").slice(1).join(" ") || "",
+    name: lead.name || [lead.firstName, lead.lastName].filter(Boolean).join(" "),
     email: lead.email || "",
     phone: lead.phone || "",
-    moveType: lead.moveType || "",
+    movingFrom: lead.movingFrom || lead.from || "",
+    movingTo: lead.movingTo || lead.to || "",
+    fromCountry: lead.fromCountry || "",
+    toCountry: lead.toCountry || "",
+    moveType: lead.typeLabel || lead.moveType || "",
     route: lead.route || "",
-    from: lead.from || "",
-    to: lead.to || "",
-    size: lead.size || "",
-    moveDate: lead.date || "",
-    estimate: lead.estimate || ""
+    moveSize: lead.moveSize || lead.size || "",
+    moveDate: lead.moveDate || lead.date || "",
+    special: lead.special || "",
+    notes: lead.notes || "",
+    estimate: lead.estimate || "",
+    page: lead.page || ""
   };
 
   // Always log — visible in Vercel → Deployments → Functions logs
@@ -75,7 +84,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           from: "Move Assistant <onboarding@resend.dev>",
           to: [process.env.LEAD_NOTIFY_EMAIL],
-          subject: `New move lead: ${payload.name || payload.email} (${payload.from} → ${payload.to})`,
+          subject: `New move lead: ${payload.name || payload.email} (${payload.movingFrom} → ${payload.movingTo})`,
           html: `<h2>New lead from the Move Assistant</h2>${lines}`
         })
       }).catch((e) => console.error("Email notify failed:", e.message))

@@ -95,7 +95,7 @@
           '<label>Phone*<input type="tel" name="phone" required></label>' +
           '<label>Moving from*<input name="from" required></label>' +
           '<label>Moving to*<input name="to" required></label>' +
-          '<label>Move size<select name="size"><option>Pooja Room</option><option>Baggage</option><option>Studio</option><option selected>1 Bedroom</option><option>2 Bedroom</option><option>3 Bedroom</option><option>4 Bedroom</option><option>Family Home</option></select></label>' +
+          '<label>Move size<select name="size"><option>Office Move</option><option>Baggage</option><option>Studio</option><option selected>1 Bedroom</option><option>2 Bedroom</option><option>3 Bedroom</option><option>4 Bedroom</option><option>Family Home</option></select></label>' +
           '<label>Estimated pickup date<input type="date" name="date"></label>' +
           '<label>Origin floor<select name="ofloor">' + floorOpts() + '</select></label>' +
           '<label>Destination floor<select name="dfloor">' + floorOpts() + '</select></label>' +
@@ -111,6 +111,16 @@
              '6th–10th floor', 'Above 10th floor'];
     return o.map(function (x) { return '<option>' + x + '</option>'; }).join('');
   }
+
+  // Prefill Moving from / Moving to from ?from= & ?to= (passed by the site-wide quote band)
+  try {
+    var qp = new URLSearchParams(window.location.search);
+    var pf = qp.get('from'), pt = qp.get('to');
+    var ff = document.querySelector('#calc-form input[name="from"]');
+    var ft = document.querySelector('#calc-form input[name="to"]');
+    if (pf && ff) ff.value = pf;
+    if (pt && ft) ft.value = pt;
+  } catch (e) {}
 
   var tabsEl = document.getElementById('calc-tabs');
   var itemsEl = document.getElementById('calc-items');
@@ -212,10 +222,12 @@
       if (d) items.push({ room: p[0], item: d[0], qty: q, cft: d[1] });
     });
     var payload = {
-      source: 'moving-calculator',
+      source: 'moving-calculator', leadSource: 'Web',
+      firstName: f.first.value, lastName: f.last.value,
       name: (f.first.value + ' ' + f.last.value).trim(),
       email: f.email.value, phone: f.phone.value,
-      from: f.from.value, to: f.to.value, size: f.size.value, date: f.date.value,
+      movingFrom: f.from.value, movingTo: f.to.value,
+      from: f.from.value, to: f.to.value, moveSize: f.size.value, size: f.size.value, moveDate: f.date.value, date: f.date.value,
       originFloor: f.ofloor.value, destFloor: f.dfloor.value, notes: f.notes.value,
       volumeCft: document.getElementById('ct-vol').textContent,
       weightLbs: document.getElementById('ct-wt').textContent,

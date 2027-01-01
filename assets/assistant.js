@@ -157,21 +157,29 @@
       foot.querySelector("button").onclick = function () { location.href = "/assistant/"; };
     }
 
-    /* ----- flow ----- */
+    /* ----- flow -----
+       Core lead fields (first name, last name, from, to, size, date + email/phone)
+       are captured EARLY and the lead is pushed to our team/Salesforce ASAP — before
+       the estimate — so even a partial conversation produces a usable lead.
+       Estimate, special items and notes are collected afterwards as enrichment. */
     function askNext() {
       if (!data.from) return askFrom();
       if (!data.to) return askTo();
       if (!data.route) data.route = (isUS(data.from) && isUS(data.to)) ? "domestic" : "international";
       if (!data.sizeKey) return (data.typeLabel === "household move" || data.typeLabel === "office / commercial move") ? askSize() : askWhat();
       if (!data.infoShown) return showInfo();
-      if (!data.date) return askDate();
-      if (!data.special) return askSpecial();
-      if (!data.estimateShown) return showEstimate();
-      if (!data.name) return askName();
+      // --- core lead capture (ASAP, for Salesforce) ---
+      if (!data.first) return askFirstName();
+      if (!data.last) return askLastName();
       if (!data.email) return askEmail();
       if (!data.phone) return askPhone();
+      if (!data.date) return askDate();
+      if (!data.leadSent) return submitLead();
+      // --- enrichment after the lead is already captured ---
+      if (!data.estimateShown) return showEstimate();
+      if (!data.special) return askSpecial();
       if (!data.notes) return askNotes();
-      return submitLead();
+      return finalThanks();
     }
 
     function askWhat() {
@@ -230,14 +238,15 @@
           (data.from && data.to ? ' · ' + data.from + ' → ' + data.to : '') + '</div>' +
           '<small>This is a ballpark to give you a sense — your exact quote depends on volume, access and the services you choose, and it is completely free.</small></div>';
         botSeq([ est,
-          "Here's how we'll help from here: a dedicated move manager reviews your details, arranges a quick (virtual or in-person) survey to confirm volume, and sends you a precise, all-inclusive quote — covering packing, shipping, customs and delivery.",
-          "Shall I have them prepare your detailed quote? I'll just need a few contact details so we can send it over. 💌"
+          "Here's how we'll help from here: your move manager reviews these details, arranges a quick (virtual or in-person) survey to confirm volume, and sends you a precise, all-inclusive quote — covering packing, shipping, customs and delivery.",
+          "Just a couple of last things so they can plan precisely. 😊"
         ], askNext);
       });
     }
-    function askName() { botSay("Wonderful! Who am I speaking with — what's your name?", function () { askText("Your name", "text", function (v) { data.name = v; askNext(); }); }); }
+    function askFirstName() { botSay("Wonderful — I'd love to get your move manager working on this. What's your <b>first name</b>?", function () { askText("First name", "text", function (v) { data.first = titleCase(v); data.name = data.first; askNext(); }); }); }
+    function askLastName() { botSay("Thanks, " + data.first + "! And your <b>last name</b>?", function () { askText("Last name", "text", function (v) { data.last = titleCase(v); data.name = (data.first + " " + data.last).trim(); askNext(); }); }); }
     function askEmail() {
-      botSay("Great to meet you, " + firstName(data.name) + "! What's the best email to send your quote and move plan to?", function () {
+      botSay("Great, " + data.first + "! What's the best email to send your quote and move plan to?", function () {
         askText("you@email.com", "email", function (v) {
           if (!/.+@.+\..+/.test(v)) { botSay("Hmm, that doesn't look quite right — could you pop your email in again?", askEmail); return; }
           data.email = v; askNext();
@@ -257,26 +266,59 @@
       });
     }
 
+    // Clean country from a typed location (text after the last comma; known hubs normalised)
+    function countryOf(loc) {
+      if (!loc) return "";
+      var parts = loc.split(",");
+      var tail = parts[parts.length - 1].trim();
+      if (isUS(loc)) return "USA";
+      if (/\b(uae|united arab emirates|dubai|abu dhabi|sharjah|ajman)\b/i.test(loc)) return "UAE";
+      if (/\bindia\b/i.test(loc)) return "India";
+      return tail || loc;
+    }
+    function sfPayload() {
+      return {
+        source: "move-assistant", leadSource: "Web",
+        firstName: data.first, lastName: data.last, name: data.name,
+        email: data.email, phone: data.phone,
+        movingFrom: data.from, movingTo: data.to,
+        fromCountry: countryOf(data.from), toCountry: countryOf(data.to),
+        moveDate: data.date, moveSize: SIZE_LABELS[data.sizeKey] || data.sizeKey || "",
+        route: data.route, typeLabel: data.typeLabel,
+        special: data.special || "", notes: data.notes || "", estimate: data.estimate || "",
+        page: location.pathname, submittedAt: new Date().toISOString()
+      };
+    }
+    function postLead(update) {
+      var body = sfPayload(); body.update = !!update;
+      return fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
+    }
+
+    // ASAP: push the core lead the moment we have name + contact + from/to + date + size
     function submitLead() {
-      hint("Sending your details…");
-      botSay("Thank you, " + firstName(data.name) + "! Sending everything to our move team now…", function () {
-        fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) })
-          .then(function (r) { return r.json(); }).catch(function () { return { ok: false }; })
-          .then(function () {
-            var summary = "<b>Your move at a glance</b><br>" +
-              "• " + (data.typeLabel ? data.typeLabel.charAt(0).toUpperCase() + data.typeLabel.slice(1) : "Move") +
-              (data.from && data.to ? "<br>• " + data.from + " → " + data.to : "") +
-              (data.sizeKey ? "<br>• Size: " + SIZE_LABELS[data.sizeKey] : "") +
-              (data.date ? "<br>• Timing: " + data.date : "") +
-              (data.special && data.special !== "None" ? "<br>• Special: " + data.special : "") +
-              (data.estimate ? "<br>• Ballpark: " + data.estimate : "");
-            botSeq([
-              "🎉 All set, " + firstName(data.name) + " — thank you for choosing Universal Relocations! Your request is in, and a dedicated move manager will reach out very soon with your detailed quote and the exact next steps for your route.",
-              summary,
-              "Need us sooner? Call <b>1-888-323-7356</b> (USA), <b>1-800-103-7356</b> (India) or <b>800-13-7356</b> (UAE), or <a href='/moving-calculator/' target='_blank' style='color:#2731c9'>use the full moving calculator</a>. We can't wait to help you move with ease. 🌍"
-            ], finish);
-          });
-      });
+      data.leadSent = true;
+      hint("Saving your details…");
+      botSay("Perfect, " + data.first + " — I've sent your details to our move team. A dedicated move manager will reach out shortly. 🙌", function () {
+        postLead(false).then(function () { askNext(); });
+      }, 500);
+    }
+
+    // After the lead is captured: show the ballpark + closing summary, then enrich the lead
+    function finalThanks() {
+      postLead(true); // enrich the same lead with estimate / special items / notes
+      var summary = "<b>Your move at a glance</b><br>" +
+        "• " + (data.first + " " + data.last).trim() +
+        (data.from && data.to ? "<br>• " + data.from + " → " + data.to : "") +
+        (data.sizeKey ? "<br>• Size: " + SIZE_LABELS[data.sizeKey] : "") +
+        (data.date ? "<br>• Timing: " + data.date : "") +
+        (data.special && data.special !== "None" ? "<br>• Special: " + data.special : "") +
+        (data.estimate ? "<br>• Ballpark: " + data.estimate : "");
+      botSeq([
+        "🎉 All set, " + data.first + " — thank you for choosing Universal Relocations! Your move manager has everything they need and will be in touch very soon with your detailed quote and the exact next steps for your route.",
+        summary,
+        "Need us sooner? Call <b>1-888-323-7356</b> (USA), <b>1-800-103-7356</b> (India) or <b>800-13-7356</b> (UAE), or <a href='/moving-calculator/' target='_blank' style='color:#2731c9'>use the full moving calculator</a>. We can't wait to help you move with ease. 🌍"
+      ], finish);
     }
 
     /* ----- entry ----- */
@@ -333,6 +375,6 @@
   }
 
   function freshData() {
-    return { typeLabel: "", route: "", from: "", to: "", sizeKey: "", date: "", special: "", name: "", email: "", phone: "", notes: "", estimate: "", infoShown: false, estimateShown: false };
+    return { typeLabel: "", route: "", from: "", to: "", sizeKey: "", date: "", special: "", first: "", last: "", name: "", email: "", phone: "", notes: "", estimate: "", infoShown: false, estimateShown: false, leadSent: false };
   }
 })();

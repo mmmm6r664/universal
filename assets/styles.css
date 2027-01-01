@@ -1299,3 +1299,27 @@ a { transition: color .18s ease; }
 
 /* Embedded customs & import info note */
 .customs-note{margin-top:20px;padding:16px 18px;border-left:3px solid var(--orange,#f7941d);background:#f7f9fc;border-radius:0 12px 12px 0;color:#3a4252;font-size:.95rem;line-height:1.6}
+
+/* Site-wide "Get your free quote" band (from/to -> calculator) */
+.quote-band{padding:30px 0}
+.qb-card{position:relative;max-width:1180px;margin:0 auto;padding:30px 34px;border-radius:26px;
+  background:linear-gradient(180deg,#f3f7ff 0%,#e9f0ff 100%);border:1px solid #dbe6ff;overflow:hidden}
+.qb-card::before{content:"";position:absolute;inset:0;background:url("/assets/svg/illus-global.svg") center/60% no-repeat;opacity:.05;pointer-events:none}
+.qb-title{position:relative;text-align:center;color:var(--blue,#00056e);font-size:1.7rem;margin:0 0 20px;font-weight:800}
+.qb-row{position:relative;display:grid;grid-template-columns:1fr 1fr auto;gap:20px;align-items:end}
+.qb-field label{display:block;color:var(--orange,#f7941d);font-weight:700;font-size:.98rem;margin-bottom:8px}
+.qb-field input{width:100%;padding:14px 18px;border:1.5px solid #f7c98a;border-radius:12px;font-size:1rem;
+  background:#fff;color:#1a2233;outline:none;transition:border-color .15s,box-shadow .15s}
+.qb-field input:focus{border-color:var(--orange,#f7941d);box-shadow:0 0 0 3px rgba(247,148,29,.15)}
+.qb-next{padding:14px 42px;border:none;border-radius:40px;background:var(--orange,#f7941d);color:#fff;
+  font-weight:700;font-size:1.05rem;cursor:pointer;transition:filter .15s,transform .05s;white-space:nowrap}
+.qb-next:hover{filter:brightness(1.05)}
+.qb-next:active{transform:translateY(1px)}
+@media(max-width:760px){.qb-row{grid-template-columns:1fr}.qb-next{width:100%}.qb-card{padding:24px 18px;border-radius:20px}}
+
+/* Footer country flags on phone rows */
+.ci-flag{font-size:1.25rem;line-height:1;display:grid;place-items:center}
+
+/* About-page brand video */
+.about-video{border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,5,110,.14);max-width:960px;margin:0 auto;background:#00052b}
+.about-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}

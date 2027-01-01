@@ -164,9 +164,9 @@ FOOTER_SOCIAL = "".join(
 
 FOOTER_CONTACT = f"""
           <div class="footer-contact">
-            <a class="ci" href="tel:+18883237356"><span class="ci-ic">{IC_PHONE}</span><span><b>USA</b>1-888-323-7356</span></a>
-            <a class="ci" href="tel:+18001037356"><span class="ci-ic">{IC_PHONE}</span><span><b>India</b>1-800-103-7356</span></a>
-            <a class="ci" href="tel:+800137356"><span class="ci-ic">{IC_PHONE}</span><span><b>UAE</b>800-13-7356</span></a>
+            <a class="ci" href="tel:+18883237356"><span class="ci-ic ci-flag">🇺🇸</span><span><b>USA</b>1-888-323-7356</span></a>
+            <a class="ci" href="tel:+18001037356"><span class="ci-ic ci-flag">🇮🇳</span><span><b>India</b>1-800-103-7356</span></a>
+            <a class="ci" href="tel:+800137356"><span class="ci-ic ci-flag">🇦🇪</span><span><b>UAE</b>800-13-7356</span></a>
             <a class="ci" href="mailto:contact@universalrelocations.com"><span class="ci-ic">{IC_MAIL}</span><span><b>Email</b>contact@universalrelocations.com</span></a>
           </div>"""
 
@@ -267,9 +267,33 @@ FOOTER = f"""
 """
 
 # ---------------------------------------------------------------------------
+# Site-wide "Get your free quote" band (from/to -> moving calculator)
+# ---------------------------------------------------------------------------
+QUOTE_BAND = """
+<section class="quote-band"><div class="container">
+  <form class="qb-card" id="quote-band-form" action="/moving-calculator/" method="get" autocomplete="off">
+    <h2 class="qb-title">Get your free quote</h2>
+    <div class="qb-row">
+      <div class="qb-field">
+        <label for="qb-from">Moving from *</label>
+        <input id="qb-from" name="from" required placeholder="Enter a location">
+      </div>
+      <div class="qb-field">
+        <label for="qb-to">Moving To: *</label>
+        <input id="qb-to" name="to" required placeholder="Enter a location">
+      </div>
+      <button type="submit" class="qb-next">Next</button>
+    </div>
+  </form>
+</div></section>
+"""
+
+# ---------------------------------------------------------------------------
 # Page wrapper
 # ---------------------------------------------------------------------------
 def page(title, body, desc="", canonical="", extra_head=""):
+    # Show the quote band on every page except the calculator itself (already has the full form)
+    quote = "" if 'id="calc-root"' in body else QUOTE_BAND
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -290,6 +314,7 @@ def page(title, body, desc="", canonical="", extra_head=""):
 {TOPBAR}
 {HEADER}
 {body}
+{quote}
 {TRUST_BAND}
 {FOOTER}
 <div class="cookie-banner" id="cookie-banner" hidden>
@@ -657,10 +682,12 @@ HERO_SHIP    = f"{IMG}/elementor/thumbs/aerial-view-cargo-ship-cargo-con-qu8uwor
 PH_SHIP2     = f"{IMG}/2026/03/ship-from-us-to-australia.jpg.jpeg"        # cargo ship (verified)
 HERO_LOGISTICS = f"{IMG}/elementor/thumbs/logistics-transportation-contain-qu8ux9g7remb6y9c6lug6xga6jre6wa4nqfd67viqk.jpg"  # (verified)
 PH_PRESIDENT = f"{IMG}/2024/03/President.jpeg"                            # founder / people (verified)
-PH_CONT1     = f"{IMG}/2023/12/40-High-cube-container.jpg"                # container (verified)
-PH_CONT2     = f"{IMG}/2023/12/20-dry-freight.jpg"                        # container (verified)
-PH_CONT3     = f"{IMG}/2023/12/20-open-top-container-1.jpg"               # container (verified)
-PH_CONT4     = f"{IMG}/2023/12/40-High-cube-Reefer-container.jpg"         # container (verified)
+# Real branded photos (owner's own photoshoot on Google Drive) — replace the
+# container spec-sheet diagrams that previously sat here (not decorative images).
+PH_CONT1     = _DP.img(_DP.LIFESTYLE_IDS[0], 1200)   # crew packing in a customer's home
+PH_CONT2     = _DP.img(_DP.STAFF_IDS[0], 1200)       # our own uniformed crew
+PH_CONT3     = _DP.img(_DP.TEAM_TRUCK, 1200)         # team in front of the branded truck
+PH_CONT4     = _DP.img(_DP.BOX_IDS[4], 1200)         # branded, export-grade boxes
 # Topical real photos verified on universalrelocations.com CDN
 PH_PET       = f"{IMG}/2024/04/international-pet.png"                      # pet relocation (verified)
 PH_CRATE     = f"{IMG}/2024/04/crate-768x456.png"                         # pet travel crate (verified)
@@ -673,8 +700,8 @@ PH_INDIA_HUB = f"{IMG}/2026/08/India-Taj-Mahal-1.jpg.jpeg"                # Indi
 HERO_SURVEY  = HERO_LOGISTICS
 HERO_MOVE1   = PH_CONT1
 HERO_MOVE2   = PH_CONT2
-PH_STAFF1    = HERO_LOGISTICS
-PH_STAFF2    = PH_CONT3
+PH_STAFF1    = _DP.img(_DP.STAFF_IDS[1], 1200)   # our own crew
+PH_STAFF2    = _DP.img(_DP.TEAM_TRUCK, 1200)      # team + branded truck
 PH_CANADA    = HERO_SHIP
 PH_AUS1      = PH_SHIP2
 PH_AUS2      = PH_CONT4

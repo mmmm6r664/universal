@@ -233,9 +233,17 @@ def build(g):
                   extra_head=X.faq_schema(faqs + X.EXTRA_FAQS), raw=True))
         else:
             sections = X.isec(f'<div class="prose">{body}</div>')
+            if slug == "about-us":
+                _av = ASSET_VER if "ASSET_VER" in globals() else g.get("ASSET_VER", "")
+                sections += X.isec(
+                    '<div class="about-video"><video autoplay muted loop playsinline preload="metadata" '
+                    f'poster="/assets/hero-bg.jpg?v={_av}"><source src="{g["HERO_VIDEO"]}?v={_av}" type="video/mp4">'
+                    'Your browser does not support the video tag.</video></div>',
+                    alt=True, head=X.sec_head("See Universal Relocations at work",
+                        "The people, the boxes and the care behind every move.", "Our story in motion"))
             GUIDE_IMG = {"packing-tips": g["HERO_MOVE2"], "moving-terms": g["PH_STAFF1"],
                          "shipping-terms": g["PH_SHIP2"], "about-us": g["PH_PRESIDENT"],
-                         "company": g["PH_STAFF2"], "corporate-social-responsibility": g["HERO_SURVEY"],
+                         "company": g["PH_STAFF2"], "corporate-social-responsibility": g["PH_CONT4"],
                          "shipping-worldwide": g["HERO_SHIP"]}
             if slug in GUIDE_IMG:
                 sections += X.isec(X.media_row(GUIDE_IMG[slug], "The Universal Relocations difference",
@@ -256,8 +264,8 @@ def build(g):
         crumbs = [("Home", "/"), (title.replace("&", "&amp;"), "")]
         if slug in FUNC:
             ftitle, body, faqs = FUNC[slug]
-            FUNC_IMG = {"career": g["PH_STAFF1"], "referral": g["HERO_SURVEY"],
-                        "file-a-claim": g["HERO_LOGISTICS"], "resources": g["HERO_MOVE1"],
+            FUNC_IMG = {"career": g["PH_STAFF1"], "referral": g["PH_STAFF2"],
+                        "file-a-claim": g["PH_CONT1"], "resources": g["HERO_MOVE1"],
                         "company-news": g["PH_STAFF2"]}
             sections = X.isec(f'<div class="prose">{body}</div>') + X.orange_stats()
             if slug in FUNC_IMG:
