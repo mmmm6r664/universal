@@ -209,10 +209,17 @@ PROCESS = _ul([
     "<b>Destination delivery</b> — door-to-door delivery and unpacking, per the service you choose.",
 ])
 
-SHIP_NOTE = ("<p>Universal Relocations Inc. is a New Jersey corporation licensed by the US Federal "
-             "Maritime Commission (FMC-OTI No. NF025083) to operate an NVOCC service for international "
-             "household goods to and from the USA. The U.S. Shipping Act of 1984 requires Ocean "
-             "Transportation Intermediaries to be licensed and bonded — protection for you as a consumer.</p>")
+SHIP_NOTE = ('<div class="fmc-section">'
+             '<div class="fmc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+             'stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21"/>'
+             '<path d="M5 12a7 7 0 0 0 14 0"/><path d="M5 12H3m18 0h-2"/><path d="M8.5 9.5L12 7l3.5 2.5"/></svg></div>'
+             '<div class="fmc-body"><h3>US Federal Maritime Commission</h3>'
+             '<p>U.S. federal law (the Shipping Act of 1984) requires Ocean Transportation Intermediaries (OTIs) '
+             'to be licensed and bonded. This provides protection for consumers.</p>'
+             '<p>Universal Relocations Inc., a New Jersey corporation, is licensed by the US Federal Maritime '
+             'Commission (FMC): license number <b>FMC-OTI No.&nbsp;NF025083</b>. By this license, we are authorized '
+             'to operate our NVOCC service for the shipment of international household goods to &amp; from the USA.</p>'
+             '</div></div>')
 
 def _dest(region, intro, countries):
     chips = "".join('<span class="country-chip">%s</span>' % c for c in countries)

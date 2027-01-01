@@ -1330,3 +1330,13 @@ a { transition: color .18s ease; }
 .nav-assistant:hover{background:var(--blue,#00056e);color:#fff}
 .nav-assistant svg{flex:none}
 @media(max-width:560px){.nav-cta{gap:6px}.nav-cta .btn{padding:9px 13px;font-size:.82rem}.nav-assistant svg{display:none}}
+
+/* FMC / licensing section — clean aligned layout (was a ragged paragraph) */
+.fmc-section{display:flex;gap:20px;align-items:flex-start;background:#f5f8fd;border:1px solid #e3eaf6;border-left:4px solid var(--orange,#f7941d);border-radius:14px;padding:22px 24px;margin:18px 0}
+.fmc-ic{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#00056e,#2731c9)}
+.fmc-ic svg{width:28px;height:28px}
+.fmc-body{flex:1;min-width:0}
+.fmc-body h3{margin:2px 0 10px;color:var(--blue,#00056e);font-size:1.15rem}
+.fmc-body p{margin:0 0 10px;line-height:1.65;text-align:left}
+.fmc-body p:last-child{margin-bottom:0}
+@media(max-width:620px){.fmc-section{flex-direction:column;gap:14px}}
