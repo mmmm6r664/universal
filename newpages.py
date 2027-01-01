@@ -42,6 +42,8 @@ MODE_LABEL = {"air-freight": "Air Freight", "baggage": "Baggage &amp; Box Shippi
               "groupage": "Groupage (LCL) Shipping"}
 MODE_KEY = {"air-freight": "air-freight", "baggage": "baggage", "groupage": "lcl"}
 
+_BUILT = set()  # set of slugs actually generated this run (for safe internal linking)
+
 
 def _cta2():
     return ('<p><a class="btn btn-primary" href="/moving-calculator/">Estimate your volume</a> '
@@ -80,6 +82,8 @@ def _corridor_hub(g, o, d):
             f'qualify for. Your dedicated move manager confirms timing and the most cost-effective option for your volume.</p>'
             + (f'<p>{angle}</p>' if angle else ''))
     sub = [("air-freight", "Air freight"), ("baggage", "Baggage &amp; boxes"), ("groupage", "Groupage (LCL)")]
+    # only link to mode sub-pages that actually exist for this corridor
+    sub = [(s, lbl) for s, lbl in sub if f"{o}/shipping-to-{d}/{s}" in _BUILT]
     links = "".join(f'<a href="/{o}/shipping-to-{d}/{s}/">{fc} &rarr; {tc}: {lbl}</a>' for s, lbl in sub)
     sections = (
         X.isec(X.lead_split(intro, X.STATS))
@@ -87,8 +91,8 @@ def _corridor_hub(g, o, d):
         + X.prompt_band(title=f"Get an instant {HUB_SHORT[o]}-to-{HUB_SHORT[d]} estimate")
         + X._ship_modes_section(fc, tc)
         + X.isec(X.media_row(g["HERO_SHIP"], f"How {fc}-to-{tc} shipping works", know))
-        + X.isec(f'<div class="related-routes">{links}</div>',
-                 head=X.sec_head(f"Ways to ship from {fc} to {tc}", "", "Explore"))
+        + (X.isec(f'<div class="related-routes">{links}</div>',
+                  head=X.sec_head(f"Ways to ship from {fc} to {tc}", "", "Explore")) if links else "")
         + X.compare_table()
         + _shared_tail(g, f"your move from {fc} to {tc}", faqs,
                        with_fidi_slug=d if _facts.has(d) else None, with_fidi_name=tc))
@@ -249,7 +253,7 @@ def _ww_page(g, o, country_slug, baggage=False):
         + X.compare_table()
         + _shared_tail(g, subj, faqs,
                        with_fidi_slug=country_slug if _facts.has(country_slug) else None, with_fidi_name=cname))
-    crumbs = [("Home", "/"), (HUB_SHORT[o], f"/{o}/"), ("Shipping worldwide", f"/{o}/shipping-worldwide/")]
+    crumbs = [("Home", "/"), (HUB_SHORT[o], f"/{o}/"), ("Shipping worldwide", "/shipping-worldwide/")]
     if baggage:
         crumbs += [(cname, f"/{o}/shipping-worldwide/{country_slug}/"), ("Baggage", "")]
     else:
@@ -427,9 +431,7 @@ def _storage(g, o, city_slug):
                  alt=True, head=X.sec_head("Why store with us", "", "Inclusions"))
         + X.core_strengths() + X.why_us_band() + X.trust_logos(g, alt=True)
         + X.faq_isec(faqs) + X.cta_isec())
-    crumbs = [("Home", "/"), (HUB_SHORT[o], f"/{o}/")]
-    seg = "self-storage" if o == "india" else "storage"
-    crumbs += [("Storage", f"/{o}/{seg}/"), (cname, "")]
+    crumbs = [("Home", "/"), (HUB_SHORT[o], f"/{o}/"), ("Storage", "/services/storage/"), (cname, "")]
     return title, crumbs, sections, \
         f"Self-storage and warehousing in {cname} — secure short- and long-term storage from Universal Relocations.", \
         g["HERO_LOGISTICS"], faqs
@@ -469,6 +471,8 @@ def build_new_pages(g, cta_block=""):
     if not os.path.exists(listpath):
         print("new_pages.txt not found — skipping new pages"); return
     slugs = [l.strip() for l in open(listpath) if l.strip()]
+    global _BUILT
+    _BUILT = set(slugs)
     built = 0
     for slug in slugs:
         parts = slug.split("/")
