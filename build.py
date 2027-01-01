@@ -327,8 +327,8 @@ def page(title, body, desc="", canonical="", extra_head=""):
 <body>
 {TOPBAR}
 {HEADER}
-{body}
 {quote}
+{body}
 {TRUST_BAND}
 {FOOTER}
 <div class="cookie-banner" id="cookie-banner" hidden>
