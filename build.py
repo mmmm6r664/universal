@@ -306,8 +306,9 @@ QUOTE_BAND = """
 # Page wrapper
 # ---------------------------------------------------------------------------
 def page(title, body, desc="", canonical="", extra_head=""):
-    # Show the quote band on every page except the calculator itself (already has the full form)
-    quote = "" if 'id="calc-root"' in body else QUOTE_BAND
+    # Show the quote band on every page except the calculator (already has the full form)
+    # and the homepage (which has its own hero form).
+    quote = "" if ('id="calc-root"' in body or 'hello-hero' in body) else QUOTE_BAND
     return f"""<!doctype html>
 <html lang="en">
 <head>
