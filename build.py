@@ -165,11 +165,22 @@ FOOTER_SOCIAL = "".join(
     f'<a class="soc" href="{u}" aria-label="{n}" target="_blank" rel="noopener">{s}</a>'
     for n, u, s in _SOC)
 
+# Inline SVG flags (render on every OS/browser, unlike emoji flags which fail on Windows)
+FLAG_US = ('<svg class="flagsvg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#fff"/>'
+           '<g fill="#b22234"><rect width="28" height="1.54"/><rect y="3.08" width="28" height="1.54"/><rect y="6.15" width="28" height="1.54"/>'
+           '<rect y="9.23" width="28" height="1.54"/><rect y="12.3" width="28" height="1.54"/><rect y="15.38" width="28" height="1.54"/>'
+           '<rect y="18.46" width="28" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg>')
+FLAG_IN = ('<svg class="flagsvg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#fff"/>'
+           '<rect width="28" height="6.67" fill="#ff9933"/><rect y="13.33" width="28" height="6.67" fill="#138808"/>'
+           '<circle cx="14" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width="1"/></svg>')
+FLAG_AE = ('<svg class="flagsvg" viewBox="0 0 28 20" xmlns="http://www.w3.org/2000/svg"><rect width="28" height="20" fill="#fff"/>'
+           '<rect width="28" height="6.67" fill="#009e49"/><rect y="13.33" width="28" height="6.67" fill="#000"/>'
+           '<rect width="7.5" height="20" fill="#ef3340"/></svg>')
 FOOTER_CONTACT = f"""
           <div class="footer-contact">
-            <a class="ci" href="tel:+18883237356"><span class="ci-ic ci-flag">🇺🇸</span><span><b>USA</b>1-888-323-7356</span></a>
-            <a class="ci" href="tel:+18001037356"><span class="ci-ic ci-flag">🇮🇳</span><span><b>India</b>1-800-103-7356</span></a>
-            <a class="ci" href="tel:+800137356"><span class="ci-ic ci-flag">🇦🇪</span><span><b>UAE</b>800-13-7356</span></a>
+            <a class="ci" href="tel:+18883237356"><span class="ci-ic ci-flag">{FLAG_US}</span><span><b>USA</b>1-888-323-7356</span></a>
+            <a class="ci" href="tel:+18001037356"><span class="ci-ic ci-flag">{FLAG_IN}</span><span><b>India</b>1-800-103-7356</span></a>
+            <a class="ci" href="tel:+800137356"><span class="ci-ic ci-flag">{FLAG_AE}</span><span><b>UAE</b>800-13-7356</span></a>
             <a class="ci" href="mailto:contact@universalrelocations.com"><span class="ci-ic">{IC_MAIL}</span><span><b>Email</b>contact@universalrelocations.com</span></a>
           </div>"""
 

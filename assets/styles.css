@@ -103,13 +103,14 @@ h1, h2, h3, h4, h5, h6 {
    Header / navigation
    ========================================================================== */
 .site-header { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: var(--shadow-sm); }
-.nav { display: flex; align-items: center; justify-content: space-between; min-height: 78px; }
-.nav-logo img { height: 46px; width: auto; }
-.nav-menu { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 12px; }
+.nav-logo { flex: none; }
+.nav-logo img { height: 52px; width: auto; display: block; }
+.nav-menu { display: flex; align-items: center; gap: 2px; list-style: none; }
 .nav-menu > li { position: relative; }
 .nav-menu > li > a {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 10px 14px; font-weight: 500; font-size: 0.93rem; color: var(--ink);
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+  padding: 10px 12px; font-weight: 500; font-size: 0.93rem; color: var(--ink);
   border-radius: 8px; transition: color .2s;
 }
 .nav-menu > li > a:hover { color: var(--blue); }
@@ -1320,7 +1321,8 @@ a { transition: color .18s ease; }
 @media(max-width:760px){.qb-row{grid-template-columns:1fr}.qb-next{width:100%}.qb-card{padding:24px 18px;border-radius:20px}}
 
 /* Footer country flags on phone rows */
-.ci-flag{font-size:1.25rem;line-height:1;display:grid;place-items:center}
+.ci-flag{overflow:hidden}
+.ci-flag .flagsvg{width:26px;height:19px;border-radius:3px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 
 /* About-page brand video */
 .about-video{border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,5,110,.14);max-width:960px;margin:0 auto;background:#00052b}
