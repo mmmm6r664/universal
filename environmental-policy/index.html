@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=c8a47750">
+  <link rel="stylesheet" href="/assets/styles.css?v=d8e1f262">
 <link rel="canonical" href="https://ur.macrohype.com/environmental-policy/"><meta property="og:type" content="website"><meta property="og:site_name" content="Universal Relocations"><meta property="og:title" content="Environmental Policy | Universal Relocations"><meta property="og:description" content="Our commitment to sustainable, lower-impact shipping and operations."><meta property="og:url" content="https://ur.macrohype.com/environmental-policy/"><meta property="og:image" content="https://ur.macrohype.com/assets/hero-bg.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Environmental Policy | Universal Relocations"><meta name="twitter:description" content="Our commitment to sustainable, lower-impact shipping and operations."><meta name="twitter:image" content="https://ur.macrohype.com/assets/hero-bg.jpg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MovingCompany", "name": "Universal Relocations", "url": "https://ur.macrohype.com", "logo": "https://www.universalrelocations.com/wp-content/uploads/2023/12/Universal-Logo-BLUE.png", "image": "https://ur.macrohype.com/assets/hero-bg.jpg", "description": "A one-stop international, interstate and intrastate relocation and logistics company with hubs in the USA, India and the UAE.", "foundingDate": "1998", "telephone": "+1-888-323-7356", "email": "contact@universalrelocations.com", "areaServed": "Worldwide", "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.5", "reviewCount": "2000", "bestRating": "5"}, "sameAs": ["https://www.trustpilot.com/review/universalrelocations.com"]}</script></head>
 <body>
 
@@ -57,14 +57,15 @@
     <div class="qb-row">
       <div class="qb-field">
         <label for="qb-from">Moving from *</label>
-        <input id="qb-from" name="from" required placeholder="Enter a location">
+        <input id="qb-from" name="from" required placeholder="Enter a location" data-places data-country-field="from_country">
       </div>
       <div class="qb-field">
         <label for="qb-to">Moving To: *</label>
-        <input id="qb-to" name="to" required placeholder="Enter a location">
+        <input id="qb-to" name="to" required placeholder="Enter a location" data-places data-country-field="to_country">
       </div>
       <button type="submit" class="qb-next">Next</button>
     </div>
+    <input type="hidden" name="from_country"><input type="hidden" name="to_country">
   </form>
 </div></section>
 <section class="isec "><div class="container"><div class="prose">
@@ -196,8 +197,10 @@
     <button class="btn btn-primary" id="cookie-accept">Accept</button>
   </div>
 </div>
-<script src="/assets/script.js?v=c8a47750"></script>
-<script src="/assets/assistant.js?v=c8a47750" defer></script>
-<script src="/assets/calculator.js?v=c8a47750" defer></script>
+<script src="/assets/script.js?v=d8e1f262"></script>
+<script src="/assets/assistant.js?v=d8e1f262" defer></script>
+<script src="/assets/calculator.js?v=d8e1f262" defer></script>
+<script src="/assets/places.js?v=d8e1f262"></script>
+
 </body>
 </html>

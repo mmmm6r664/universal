@@ -93,8 +93,9 @@
           '<label>Last name*<input name="last" required></label>' +
           '<label>Email*<input type="email" name="email" required></label>' +
           '<label>Phone*<input type="tel" name="phone" required></label>' +
-          '<label>Moving from*<input name="from" required></label>' +
-          '<label>Moving to*<input name="to" required></label>' +
+          '<label>Moving from*<input name="from" required data-places data-country-field="from_country"></label>' +
+          '<label>Moving to*<input name="to" required data-places data-country-field="to_country"></label>' +
+          '<input type="hidden" name="from_country"><input type="hidden" name="to_country">' +
           '<label>Move size<select name="size"><option>Office Move</option><option>Baggage</option><option>Studio</option><option selected>1 Bedroom</option><option>2 Bedroom</option><option>3 Bedroom</option><option>4 Bedroom</option><option>Family Home</option></select></label>' +
           '<label>Estimated pickup date<input type="date" name="date"></label>' +
           '<label>Origin floor<select name="ofloor">' + floorOpts() + '</select></label>' +
@@ -121,6 +122,9 @@
     if (pf && ff) ff.value = pf;
     if (pt && ft) ft.value = pt;
   } catch (e) {}
+
+  // Attach Google Places autocomplete to the freshly-rendered from/to inputs.
+  if (window.initURPlaces) window.initURPlaces();
 
   var tabsEl = document.getElementById('calc-tabs');
   var itemsEl = document.getElementById('calc-items');
@@ -227,6 +231,7 @@
       name: (f.first.value + ' ' + f.last.value).trim(),
       email: f.email.value, phone: f.phone.value,
       movingFrom: f.from.value, movingTo: f.to.value,
+      fromCountry: (f.from_country && f.from_country.value) || '', toCountry: (f.to_country && f.to_country.value) || '',
       from: f.from.value, to: f.to.value, moveSize: f.size.value, size: f.size.value, moveDate: f.date.value, date: f.date.value,
       originFloor: f.ofloor.value, destFloor: f.dfloor.value, notes: f.notes.value,
       volumeCft: document.getElementById('ct-vol').textContent,

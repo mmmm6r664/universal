@@ -9,6 +9,11 @@ import os, pathlib
 ROOT = pathlib.Path(__file__).parent
 IMG = "https://www.universalrelocations.com/wp-content/uploads"  # existing hosted assets
 LOGO = f"{IMG}/2023/12/Universal-Logo-BLUE.png"   # real brand logo (navy) for white header
+# Google Maps JS API key for Places autocomplete on the quote/calculator location fields.
+# Set this to the client's key (with ur.macrohype.com allowed as an HTTP referrer). Empty = off.
+GMAPS_KEY = ""
+GMAPS_SCRIPT = (f'<script src="https://maps.googleapis.com/maps/api/js?key={GMAPS_KEY}'
+                f'&libraries=places&callback=initURPlaces&loading=async" async></script>') if GMAPS_KEY else ""
 LOGO_WHITE = "/assets/logo-white.png"             # white reversed wordmark for navy footer
 
 WA = "https://api.whatsapp.com/send/?phone=12017874088&text&type=phone_number&app_absent=0"
@@ -290,14 +295,15 @@ QUOTE_BAND = """
     <div class="qb-row">
       <div class="qb-field">
         <label for="qb-from">Moving from *</label>
-        <input id="qb-from" name="from" required placeholder="Enter a location">
+        <input id="qb-from" name="from" required placeholder="Enter a location" data-places data-country-field="from_country">
       </div>
       <div class="qb-field">
         <label for="qb-to">Moving To: *</label>
-        <input id="qb-to" name="to" required placeholder="Enter a location">
+        <input id="qb-to" name="to" required placeholder="Enter a location" data-places data-country-field="to_country">
       </div>
       <button type="submit" class="qb-next">Next</button>
     </div>
+    <input type="hidden" name="from_country"><input type="hidden" name="to_country">
   </form>
 </div></section>
 """
@@ -338,6 +344,8 @@ def page(title, body, desc="", canonical="", extra_head=""):
 <script src="/assets/script.js?v={ASSET_VER}"></script>
 <script src="/assets/assistant.js?v={ASSET_VER}" defer></script>
 <script src="/assets/calculator.js?v={ASSET_VER}" defer></script>
+<script src="/assets/places.js?v={ASSET_VER}"></script>
+{GMAPS_SCRIPT}
 </body>
 </html>
 """
