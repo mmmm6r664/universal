@@ -70,6 +70,14 @@
     }, true);
   };
 
+  // Auto-activate when the Google Maps Places library becomes available from ANY source
+  // (our own loader, or the GTM container) — so autocomplete works without a separate callback.
+  (function poll(n) {
+    if (window.google && window.google.maps && window.google.maps.places) { window.initURPlaces(); return; }
+    if (n > 120) return;                 // give up after ~60s
+    setTimeout(function () { poll(n + 1); }, 500);
+  })(0);
+
   // Text fallback so the country is still captured without Google.
   document.addEventListener("input", function (e) {
     var el = e.target;
