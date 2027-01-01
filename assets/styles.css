@@ -527,7 +527,9 @@ a.country-chip:hover { background: var(--blue); color: #fff; border-color: var(-
   .nav-menu > li > a { padding: 12px 14px; }
   .dropdown { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 6px 14px; min-width: auto; }
   .nav-toggle { display: flex; }
-  .nav-cta .btn { display: none; }
+  /* keep BOTH CTAs on mobile, just compact */
+  .nav-cta { gap: 7px; }
+  .nav-cta .btn { padding: 9px 14px; font-size: .82rem; }
   .features, .hubs, .services-grid, .stats, .promise, .reviews, .card-grid, .footer-grid, .footer-locations { grid-template-columns: 1fr; }
   .quote-grid { grid-template-columns: 1fr; }
   .section { padding: 54px 0; }
@@ -1340,3 +1342,21 @@ a { transition: color .18s ease; }
 .fmc-body p{margin:0 0 10px;line-height:1.65;text-align:left}
 .fmc-body p:last-child{margin-bottom:0}
 @media(max-width:620px){.fmc-section{flex-direction:column;gap:14px}}
+
+/* ---- Header CTA button fixes (no wrapping, room for both) ---- */
+.nav-cta .btn{white-space:nowrap}
+.nav-assistant{white-space:nowrap}
+/* Collapse the menu to a hamburger earlier so both CTAs always fit */
+@media (max-width:1024px){
+  .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;box-shadow:var(--shadow);padding:12px;gap:2px;align-items:stretch;z-index:120}
+  .nav-menu.open{display:flex}
+  .nav-menu > li > a{padding:12px 14px}
+  .dropdown{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 0 6px 14px;min-width:auto}
+  .nav-toggle{display:flex}
+}
+/* On small phones, Chat Assistant shows as an icon button to guarantee a clean fit */
+@media (max-width:480px){
+  .nav-assistant{padding:9px 11px;gap:0;font-size:0}
+  .nav-assistant svg{display:block;width:18px;height:18px}
+  .nav-cta .btn.btn-primary{padding:9px 13px;font-size:.8rem}
+}
