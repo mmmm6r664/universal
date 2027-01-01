@@ -134,7 +134,10 @@ HEADER = f"""
       <a class="nav-logo" href="/"><img src="{LOGO}" alt="Universal Relocations"></a>
       <ul class="nav-menu">{NAV}</ul>
       <div class="nav-cta">
-        <a class="btn btn-primary" href="/contact-us/" data-open-assistant>Get a Quote</a>
+        <a class="btn btn-ghost nav-assistant" href="/assistant/">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.8L3 20l1-4a8.4 8.4 0 0 1-.8-3.6A8.4 8.4 0 0 1 12 3.5a8.4 8.4 0 0 1 9 8z"/></svg>
+          Chat Assistant</a>
+        <a class="btn btn-primary" href="/contact-us/">Get a Quote</a>
         <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>

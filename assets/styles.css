@@ -1323,3 +1323,10 @@ a { transition: color .18s ease; }
 /* About-page brand video */
 .about-video{border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,5,110,.14);max-width:960px;margin:0 auto;background:#00052b}
 .about-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+
+/* Header: two CTAs — Chat Assistant + Get a Quote */
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-assistant{display:inline-flex;align-items:center;gap:7px;border:1.6px solid var(--blue,#00056e);color:var(--blue,#00056e);background:#fff}
+.nav-assistant:hover{background:var(--blue,#00056e);color:#fff}
+.nav-assistant svg{flex:none}
+@media(max-width:560px){.nav-cta{gap:6px}.nav-cta .btn{padding:9px 13px;font-size:.82rem}.nav-assistant svg{display:none}}
