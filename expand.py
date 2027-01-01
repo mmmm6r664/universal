@@ -16,22 +16,43 @@ except Exception:
     _FIDI_URLS = {}
 
 def fidi_guide_section(slug, country_name):
-    """Authoritative FIDI customs guide link for a country (official PDF). Empty if none."""
-    url = _FIDI_URLS.get(slug)
-    if not url:
+    """Embedded customs & import information for a country (original content, no external link)."""
+    if slug not in _FIDI_URLS:
         return ""
-    inner = (f'<div class="fidi-card"><div class="fidi-ic">'
-             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
-             f'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'
-             f'<path d="M9 13h6M9 17h6M9 9h1"/></svg></div>'
-             f'<div class="fidi-body"><span class="fidi-eyebrow">Official customs guide</span>'
-             f'<h3>Customs &amp; import regulations for {country_name}</h3>'
-             f'<p>Download the official FIDI customs guide for {country_name} — covering required documents, '
-             f'duty-free allowances, motor vehicles, pets and prohibited items for importing household goods. '
-             f'As a FIDI/FAIM-accredited mover, we prepare your paperwork to these standards and confirm the latest rules for your shipment.</p>'
-             f'<a class="btn btn-primary" href="{url}" target="_blank" rel="noopener">View the {country_name} customs guide (PDF) &rarr;</a></div></div>')
-    return isec(inner, head=sec_head(f"{country_name} customs &amp; import guide",
-                "The official FIDI import guide, plus our in-house customs clearance.", "Customs guide"))
+    cards = feature_cards([
+        ("doc", "Documents you'll need",
+         f"To clear your household goods into {country_name} we prepare and lodge the standard import paperwork — "
+         f"your original passport and valid visa or residence permit, a detailed packing list / inventory, and the "
+         f"original bill of lading (sea) or air waybill (air), plus proof of residence. Depending on your status, a "
+         f"Transfer-of-Residence declaration, work permit or customs ID may also be required. Your move manager gives "
+         f"you an exact, up-to-date checklist for {country_name} before you ship."),
+        ("award", "Customs duty &amp; Transfer of Residence",
+         f"Used household goods and personal effects that you have owned and used for a qualifying period are generally "
+         f"admitted into {country_name} under Transfer-of-Residence (TR) relief — free of, or at reduced, import duty. "
+         f"New items, goods bought shortly before the move, and anything intended for sale are normally dutiable. We "
+         f"assess your eligibility and prepare the TR application so your shipment clears smoothly on arrival."),
+        ("car", "Motor vehicles",
+         f"Importing a car or motorcycle into {country_name} is handled separately from household goods and can carry "
+         f"duty, taxes and age or emission limits. It usually needs the original title, registration and purchase "
+         f"invoice. We advise whether importing is worthwhile for {country_name}, and handle the vehicle documentation "
+         f"and clearance if you proceed."),
+        ("paw", "Pets",
+         f"Relocating a pet to {country_name} typically calls for an up-to-date vaccination record (including rabies), "
+         f"an international health certificate and, for some destinations, an import permit or quarantine period. Our "
+         f"IPATA-affiliated team arranges airline-approved crates, flight bookings and the import paperwork."),
+        ("shield", "Prohibited &amp; restricted items",
+         f"Firearms and ammunition, narcotics, counterfeit goods and obscene material are prohibited almost everywhere, "
+         f"{country_name} included, while alcohol, tobacco, certain foods, plants, medicines and large amounts of "
+         f"currency are commonly restricted or dutiable. We review your inventory up front and flag anything that needs "
+         f"a permit, special handling or separate clearance."),
+    ])
+    note = (f'<p class="customs-note">As a FIDI/FAIM-accredited and FMC-licensed mover, we prepare your documentation to '
+            f'international quality standards and confirm the current {country_name} customs rules, allowances and duty '
+            f'rates for your specific shipment before it sails or flies — so there are no surprises at the border.</p>')
+    return isec(cards + note, head=sec_head(
+        f"Customs &amp; import information for {country_name}",
+        f"What it takes to clear your household goods into {country_name} — and how our in-house brokers handle it.",
+        "Customs &amp; import"))
 
 # ---------------------------------------------------------------------------
 # FAQ engine  (accordion HTML + schema.org FAQPage JSON-LD)

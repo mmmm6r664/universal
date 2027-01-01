@@ -1296,3 +1296,6 @@ a { transition: color .18s ease; }
 .office-card .oc-mgr{color:var(--muted);font-size:.85rem;margin-top:6px}
 .office-card a{color:var(--blue);text-decoration:none}
 .office-table a{color:var(--blue);text-decoration:none}
+
+/* Embedded customs & import info note */
+.customs-note{margin-top:20px;padding:16px 18px;border-left:3px solid var(--orange,#f7941d);background:#f7f9fc;border-radius:0 12px 12px 0;color:#3a4252;font-size:.95rem;line-height:1.6}
