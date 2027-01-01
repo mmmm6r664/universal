@@ -9,6 +9,29 @@ Imported and called by pages.build().
 from urllib.parse import quote
 import facts as _facts
 import drive_photos as _dp
+import json as _json, os as _os
+try:
+    _FIDI_URLS = _json.load(open(_os.path.join(_os.path.dirname(__file__), "fidi_guide_urls.json")))
+except Exception:
+    _FIDI_URLS = {}
+
+def fidi_guide_section(slug, country_name):
+    """Authoritative FIDI customs guide link for a country (official PDF). Empty if none."""
+    url = _FIDI_URLS.get(slug)
+    if not url:
+        return ""
+    inner = (f'<div class="fidi-card"><div class="fidi-ic">'
+             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+             f'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'
+             f'<path d="M9 13h6M9 17h6M9 9h1"/></svg></div>'
+             f'<div class="fidi-body"><span class="fidi-eyebrow">Official customs guide</span>'
+             f'<h3>Customs &amp; import regulations for {country_name}</h3>'
+             f'<p>Download the official FIDI customs guide for {country_name} — covering required documents, '
+             f'duty-free allowances, motor vehicles, pets and prohibited items for importing household goods. '
+             f'As a FIDI/FAIM-accredited mover, we prepare your paperwork to these standards and confirm the latest rules for your shipment.</p>'
+             f'<a class="btn btn-primary" href="{url}" target="_blank" rel="noopener">View the {country_name} customs guide (PDF) &rarr;</a></div></div>')
+    return isec(inner, head=sec_head(f"{country_name} customs &amp; import guide",
+                "The official FIDI import guide, plus our in-house customs clearance.", "Customs guide"))
 
 # ---------------------------------------------------------------------------
 # FAQ engine  (accordion HTML + schema.org FAQPage JSON-LD)
@@ -1435,6 +1458,7 @@ def build_country_pages(g, cta_block):
             + (isec(f'<div class="prose">{_facts.about_section(s)}</div>', alt=True,
                     head=sec_head(f"About {n}", "Local facts for your move.", "Destination guide"))
                if _facts.has(s) else "")
+            + fidi_guide_section(s, n)
             + compare_table()
             + cost_timeline_section(f"your move to {n}")
             + docs_section(alt=False)
@@ -1629,6 +1653,7 @@ def build_hubs(g):
                        "Pick your city to see routes, shipping options and a dedicated moving guide.", "Our cities"))
             + isec(_hub_services(), head=sec_head(f"Our services from {hubname}", "One team for every kind of move.", "What we do"))
             + feature_carousel()
+            + fidi_guide_section(hubslug, hubname)
             + compare_table()
             + core_strengths()
             + why_us_band()
