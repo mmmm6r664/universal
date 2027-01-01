@@ -84,6 +84,7 @@ TOPBAR = f"""
           <a href="/moving-calculator/">Moving Calculator</a>
           <a href="/faq/">FAQ</a>
           <a href="/blogs/">Blogs</a>
+          <a href="/contact-us/">Contact us</a>
         </span>
       </div>
     </div>
@@ -149,7 +150,6 @@ NAV = "".join([
         ("Moving Terms", "/moving-terms/"),
         ("Shipping Terms", "/shipping-terms/"),
     ]),
-    nav_item("Contact us", "/contact-us/"),
 ])
 
 HEADER = f"""
