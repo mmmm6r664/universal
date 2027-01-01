@@ -291,6 +291,10 @@ def build(g):
     # ---- City-to-city pages (US <-> India <-> UAE, both directions) LCL/FCL/baggage/full-house ----
     X.build_city_pairs(g, cta_block)
 
+    # ---- New page structure synced from universalrelocations.com (88 pages) ----
+    import newpages as NP
+    NP.build_new_pages(g, cta_block)
+
     # ---- Dedicated mode pages (LCL/FCL/air/baggage/auto/pet) for hub corridors ----
     X.build_modes(g, cta_block)
     CORRIDOR_SET = {(fs, ts) for _, fs, _, ts in X.CORRIDORS}
