@@ -404,10 +404,54 @@ HUB_SERVICES = _ul([
     "Transit insurance", "Fine-art relocation", "Packing &amp; unpacking",
 ])
 
-def _offices(rows):
-    head = "<tr><th>Office</th><th>Phone</th><th>Hours</th></tr>"
-    body = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % r for r in rows)
+# Real office directory — verbatim from universalrelocations.com/contact-us/
+# fields: (label, full address, phone, email, branch manager)
+OFFICES = {
+    "usa": [
+        ("New Jersey", "343 New Road, Unit #4, Parsippany, NJ 07054", "1-973-227-5964", "nj@universalrelocations.com", "Kishore Jaimungal"),
+        ("California", "7401 Morton Avenue, Suite B, Newark, CA 94560", "1-510-500-4466", "ca@universalrelocations.com", "Samson"),
+        ("Texas", "4562 Sunbelt Dr, Addison, TX 75001", "1-803-220-0045", "texas@universalrelocations.com", "Umesh Shah"),
+        ("Georgia", "5850 Shiloh Road East, Suite K, Alpharetta, GA 30005", "1-201-331-7085", "ga@universalrelocations.com", "Akshay"),
+        ("Maryland", "7611 Rickenbacker Dr., Gaithersburg, MD 20879", "1-972-318-9646", "md@universalrelocations.com", "Sham G Lal"),
+    ],
+    "india": [
+        ("Chennai", "No. 236, Purva Primus, Okkiyam Thoraipakkam, Old Mahabalipuram Road, Chennai, Tamil Nadu 600097", "+91-44-40408800", "chennai@universalrelocations.com", "K. Priya"),
+        ("Mumbai", "D 12, Neo Logistics Park, Usatane, Dombivali 421306", "+91-7395813329", "mumbai@universalrelocations.com", "Sanjana"),
+        ("Hyderabad", "12-7-20/40, Goods Shed Road, Moosapet, Hyderabad 500018, Telangana", "+91-9080954113", "hyd@universalrelocations.com", "Palanivel"),
+        ("Bangalore", "Sy No 27/4, Bidrahalli Hobli, Cheemasandra, Virgo Nagar Post, Bangalore, Karnataka 560049", "+91-8892136369", "blore@universalrelocations.com", "M. Neelakanta"),
+        ("New Delhi", "B-297, Okhla Phase I, Okhla Industrial Estate, New Delhi 110020", "+91-9599312595", "delhi@universalrelocations.com", "Sujit Das Gupta"),
+    ],
+    "uae": [
+        ("Dubai", "Plot No: 6, Warehouse No: 63, Dubai Investment Park First (DIP-1), Dubai", "800-13-7356", "contact@universalrelocations.com", ""),
+    ],
+}
+_COUNTRY_LBL = {"usa": "USA", "india": "India", "uae": "UAE"}
+
+def _offices(country):
+    """Hub-page office list: name, address, phone, email (verbatim; no invented hours)."""
+    rows = OFFICES[country]
+    body = "".join(
+        '<tr><td><b>%s</b><br><span style="color:var(--muted);font-size:.9rem">%s</span></td>'
+        '<td><a href="tel:%s">%s</a></td><td><a href="mailto:%s">%s</a></td></tr>'
+        % (lbl, addr, ph.replace(" ", ""), ph, em, em)
+        for lbl, addr, ph, em, _mgr in rows)
+    head = "<tr><th>Office</th><th>Phone</th><th>Email</th></tr>"
     return '<div class="table-wrap"><table class="office-table">%s%s</table></div>' % (head, body)
+
+def office_directory():
+    """Full verbatim office directory for the contact page, grouped by country."""
+    out = []
+    for c in ("usa", "india", "uae"):
+        cards = "".join(
+            f'<div class="office-card"><h4>{lbl} — {_COUNTRY_LBL[c]}</h4>'
+            f'<p class="oc-addr">{addr}</p>'
+            f'<p><a href="tel:{ph.replace(" ", "")}">{ph}</a> · '
+            f'<a href="mailto:{em}">{em}</a></p>'
+            + (f'<p class="oc-mgr">Branch Manager: {mgr}</p>' if mgr else "")
+            + "</div>"
+            for lbl, addr, ph, em, mgr in OFFICES[c])
+        out.append(f'<h3>{_COUNTRY_LBL[c]} offices</h3><div class="office-cards">{cards}</div>')
+    return "".join(out)
 
 def _hub(intro, routes, offices, tollfree):
     return (('<p style="font-size:1.1rem">%s</p>' % intro) +
@@ -423,35 +467,21 @@ USA_HUB = _hub(
     "Established in 1998 with 28+ years of experience, Universal Relocations moves families, corporate expatriates, diplomats and businesses across the United States and around the world. We offer domestic (local &amp; interstate) moves, popular routes to India and the UAE, and worldwide shipping.",
     ["Domestic moves within the USA (local &amp; interstate)", "USA → India (our most popular route)",
      "USA → UAE", "USA → worldwide destinations"],
-    _offices([
-        ("New Jersey — Parsippany, NJ", "973-227-5964", "Mon–Fri 9–5"),
-        ("Maryland — Gaithersburg, MD", "1-972-318-9646", "Mon–Fri 9–5"),
-        ("Georgia — Alpharetta, GA", "1-917-277-3639", "Mon–Fri 9–7"),
-        ("Texas — Addison, TX", "1-803-220-0045", "Mon–Fri 9–5"),
-        ("California — Newark, CA", "1-510-500-4466", "Mon–Fri 9–5"),
-    ]),
+    _offices("usa"),
     "1-888-323-7356")
 
 INDIA_HUB = _hub(
     "International moving and shipping services from India, backed by 28+ years of experience. We coordinate packing, shipping, documentation and delivery for moves within India and to destinations worldwide.",
     ["Moves within India (local &amp; interstate)", "India → USA (a popular route)",
      "India → UAE (Dubai &amp; beyond)", "India → worldwide destinations"],
-    _offices([
-        ("Chennai", "+91-44-40408800", "Mon–Sat 9–5"),
-        ("Bengaluru", "+91-44-40408800", "Mon–Sat 9–5"),
-        ("Hyderabad", "+91-9080954113", "Mon–Fri 9–5, Sat 10–4"),
-        ("Mumbai", "+91-7395813329", "Mon–Fri 9–5"),
-        ("New Delhi", "+91-9599312595", "Mon–Fri 9–5"),
-    ]),
+    _offices("india"),
     "1-800-103-7356")
 
 UAE_HUB = _hub(
     "International moving, packing, shipping and delivery from the UAE, with 28+ years of experience. We move households and businesses across the Emirates and to destinations worldwide.",
     ["Within the UAE (Dubai, Abu Dhabi, Sharjah, Ajman, Fujairah, RAK, Umm Al-Quwain)",
      "UAE → USA", "UAE → India", "UAE → worldwide (Europe, Asia, Africa, Oceania)"],
-    _offices([
-        ("Dubai — Warehouse 63, Dubai Investment Park First (DIP-1)", "800-13-7356", "Mon–Fri 9–5"),
-    ]),
+    _offices("uae"),
     "800-13-7356")
 
 HUBS = {

@@ -111,6 +111,7 @@ def build(g):
         </div>"""
 
     import expand as X
+    import content as C
     # ---- Service detail pages (enriched: process, who-for, FAQs, hero image) ----
     X.build_services(g, SERVICES, SERVICE_ORDER, cta_block)
 
@@ -137,6 +138,7 @@ def build(g):
         {citem("truck","UAE","800-13-7356")}
         {citem("clock","Support","24/7 online support at every step of your move")}
         <p style="margin-top:10px"><a class="btn btn-blue" href="https://calendly.com/UniversalrelocationsOfficial">Schedule a Video Survey</a></p>
+        <p style="margin-top:14px;color:var(--muted)">At Universal Relocations, no job is too big or too small. Whether you are moving within the same city or to another country, let us move you into a greener tomorrow. We are standing by to provide you with world-class relocation services.</p>
       </div>
       <div class="quote-card" style="box-shadow:var(--shadow)">
         <h3>Request a free quote</h3><p class="sub">We'll follow up on your request and contact you.</p>
@@ -152,6 +154,11 @@ def build(g):
           <button type="submit" class="btn btn-primary">Submit</button>
         </form>
       </div>
+    </div>
+    <div class="office-directory" style="margin-top:46px">
+      <h2 style="margin-bottom:8px">Our offices</h2>
+      <p style="color:var(--muted);margin-bottom:24px">Own offices, crews and in-house customs brokers across the USA, India and the UAE.</p>
+      {C.office_directory()}
     </div>"""
     write("contact-us", interior("Contact Us", [("Home", "/"), ("Contact", "")], contact_inner,
           "Contact Universal Relocations for a free moving quote. USA, India and UAE offices."))

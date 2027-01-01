@@ -1285,3 +1285,14 @@ a { transition: color .18s ease; }
 .fidi-body h3{margin:6px 0 10px;color:#0b1430;font-size:1.3rem}
 .fidi-body p{color:#44506a;line-height:1.6;margin:0 0 18px;max-width:720px}
 @media(max-width:620px){.fidi-card{flex-direction:column;gap:16px;padding:24px}}
+
+/* Contact office directory (real verbatim offices) */
+.office-directory h3{font-size:1.05rem;margin:26px 0 12px;color:var(--blue)}
+.office-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.office-card{border:1px solid #e6eaf2;border-radius:14px;padding:16px 18px;background:#fff}
+.office-card h4{margin:0 0 6px;font-size:1rem}
+.office-card .oc-addr{color:var(--muted);font-size:.9rem;margin:0 0 8px;line-height:1.5}
+.office-card p{margin:0 0 4px;font-size:.92rem}
+.office-card .oc-mgr{color:var(--muted);font-size:.85rem;margin-top:6px}
+.office-card a{color:var(--blue);text-decoration:none}
+.office-table a{color:var(--blue);text-decoration:none}
