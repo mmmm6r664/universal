@@ -673,18 +673,6 @@ HOME_BODY = f"""
 </section>
 
 {LIFESTYLE_BAND}
-<!-- Video -->
-<section class="section video-sec">
-  <div class="container text-center">
-    <span class="eyebrow">Our Story</span>
-    <h2 class="section-title">See Universal Relocations in motion</h2>
-    <p class="section-intro">A look at how we move families and businesses across the world — with care at every step.</p>
-    <div class="video-wrap" style="margin-top:28px">
-      <video autoplay muted loop playsinline poster="/assets/hero-bg.jpg"><source src="/assets/hero.mp4?v={ASSET_VER}" type="video/mp4"></video>
-    </div>
-  </div>
-</section>
-
 <!-- Reviews (real aggregate ratings) -->
 <section class="section">
   <div class="container text-center">
@@ -765,8 +753,8 @@ def page_hero(title, crumbs, hero_img=HERO_SHIP, subtitle="", ctas=""):
 
 def interior(title, crumbs, inner, desc="", hero_img=HERO_SHIP, extra_head="", subtitle="", ctas="", raw=False):
     # Quote form sits directly AFTER the hero (as on universalrelocations.com), not above it.
-    # Skip it only on the calculator page, which already has the full form.
-    qb = "" if 'id="calc-root"' in inner else QUOTE_BAND
+    # Skip it on pages that already have their own lead form (calculator, contact page).
+    qb = "" if ('id="calc-root"' in inner or 'id="quote-form"' in inner) else QUOTE_BAND
     hero = page_hero(title, crumbs, hero_img, subtitle, ctas)
     if raw:
         body = hero + qb + inner

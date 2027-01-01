@@ -494,7 +494,6 @@ def build_services(g, SERVICES, SERVICE_ORDER, cta_block):
     for slug in SERVICE_ORDER:
         title, lead, bullets = SERVICES[slug]
         d = SERVICE_DETAIL.get(slug, {})
-        hero = heroes.get(d.get("hero", "HERO_SHIP"), g["HERO_SHIP"])
         faqs = d.get("faqs", [])
         tclean = _strip(title)
         SVC_BODY = {"international":"HERO_SHIP","corporate-relocation":"HERO_LOGISTICS","pet-relocations":"PH_PET",
@@ -502,6 +501,8 @@ def build_services(g, SERVICES, SERVICE_ORDER, cta_block):
                     "baggage-shipping":"HERO_MOVE2","insurance":"PH_INSURANCE","fine-art-relocations":"HERO_MOVE1",
                     "hospitality-relocations":"HERO_LOGISTICS","auto-shipping":"PH_SHIP2"}
         photo = g.get(SVC_BODY.get(slug, "PH_STAFF1"), g["HERO_SHIP"])
+        # Hero uses the service's own relevant image (e.g. the pet photo on the pet page).
+        hero = photo
         over = d.get("overview") or (
             f"Our {tclean.lower()} service is built around one idea: that a move should feel handled, not endured. "
             "From the first free survey to the final reassembled piece of furniture, a single dedicated coordinator "

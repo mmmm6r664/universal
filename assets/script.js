@@ -177,3 +177,18 @@
     });
   });
 })();
+
+// Scroll-reveal animations (fade/slide sections in as they enter the viewport)
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js-anim');
+  var sel = '.isec, .section:not(.hello-hero), .os-band, .why-ship, .media-row';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  els.forEach(function (el) { el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
